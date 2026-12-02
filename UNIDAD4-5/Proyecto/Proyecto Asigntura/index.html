@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centro de Datos y Ciberseguridad 3D - Graficación</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- HUD Superior: Controles de Navegación Dual -->
+  <header id="hud">
+    <div class="title-box">
+      <h1>DATA CENTER & CIBERSEGURIDAD 3D</h1>
+      <p>Controles: <strong>WASD / Flechas</strong> moverse | <strong>Clic + Arrastrar</strong> mirar | <strong>Clic en objetos</strong> interactuar</p>
+    </div>
+    <nav class="nav-buttons">
+      <button id="btn-free" class="active">Exploración Libre</button>
+      <button id="btn-tour">Iniciar Recorrido Guiado</button>
+      <button data-station="0">Tótem</button>
+      <button data-station="1">1. Red & Racks</button>
+      <button data-station="2">2. Núcleo Cloud</button>
+      <button data-station="3">3. Ciberseguridad</button>
+    </nav>
+  </header>
+
+  <!-- Tarjeta Informativa Interactiva (al hacer clic en objetos 3D) -->
+  <aside id="info-card" class="hidden">
+    <button id="close-card">✕</button>
+    <span id="card-tag">ESTACIÓN</span>
+    <h2 id="card-title">Título del Elemento</h2>
+    <p id="card-desc">Descripción técnica de la infraestructura.</p>
+    <div id="card-status" class="status-ok">Estado: Operativo / Cifrado Activo</div>
+  </aside>
+
+  <canvas id="scene-canvas"></canvas>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
